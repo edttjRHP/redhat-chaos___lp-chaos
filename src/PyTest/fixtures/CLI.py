@@ -1,4 +1,4 @@
-'''CLI tool fixtures - factory producers for Cobra-based CLI wrappers.'''
+'''CLI Tool Fixtures - factory producers for Cobra-based CLI wrappers.'''
 from collections.abc import Callable
 from typing import Any
 

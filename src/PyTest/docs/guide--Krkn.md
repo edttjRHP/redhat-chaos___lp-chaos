@@ -66,7 +66,8 @@ Relative `ROLLBACK_VERSIONS_DIRECTORY` and `TELEMETRY_ARCHIVE_PATH` use the run 
 
 The fixture is function-scoped and restores the caller's environment and working directory, not cluster state or files modified by scenario scripts. Test
 authors own scenario rollback and artifact retention. Follow the [namespace recommendations](../README.md#best-practices); cluster-wide scenarios need a wider
-isolation plan. Windows bugcheck injection, guest crash detection, and dump analysis remain [roadmap work](roadmap--krkn--bsod.md).
+isolation plan. Use [`fxtBSODdet`](guide--BSODdet.md) for guest crash detection; Windows bugcheck injection and dump analysis remain
+[roadmap work](roadmap--krkn--bsod.md).
 
 
 ## Best Practices

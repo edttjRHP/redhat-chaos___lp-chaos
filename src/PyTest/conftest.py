@@ -11,4 +11,5 @@ pytest_plugins = [
     'fixtures.Krkn',
     'fixtures.BenchmarkRunner',
     'fixtures.ODF',
+    'fixtures.BSODdet',
 ]

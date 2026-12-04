@@ -1,5 +1,5 @@
 '''
-Krkn fixture for Chaos scenarios
+Krkn Fixture for Chaos scenarios
 
 Inject chaos into the Cluster Under Test (CUT) through KrknHub Scenarios model.
 

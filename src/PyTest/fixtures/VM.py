@@ -1,4 +1,4 @@
-'''VM creation fixture using resource handlers and runtime VM wrappers.'''
+'''VM Fixture using resource handlers and runtime VM wrappers.'''
 import base64
 from collections.abc import Callable, Generator
 import dataclasses

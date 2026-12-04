@@ -1,5 +1,5 @@
 '''
-ODF fixture for Ceph scenarios
+ODF Fixture for Ceph scenarios
 
 Provide the ODF Ceph cluster of the Cluster Under Test (CUT), with the Ceph
 toolbox enabled, to a test.

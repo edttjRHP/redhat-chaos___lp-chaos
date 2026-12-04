@@ -9,6 +9,7 @@
       - [`guide--Krkn.md`](docs/guide--Krkn.md#prerequisites)
       - [`guide--BenchmarkRunner.md`](docs/guide--BenchmarkRunner.md#prerequisites)
       - [`guide--ODF.md`](docs/guide--ODF.md#prerequisites)
+      - [`guide--BSODdet.md`](docs/guide--BSODdet.md#prerequisites)
 
 
 ## Setup
@@ -29,9 +30,9 @@ Development Install:
 ## Configure and Write a Test
 
 Use indirect parametrization and `NamedDict` for schema sections. Keep payloads plain dictionaries: `cliCfg.ocCfg`, `cliCfg.vcCfg`, `fxtInf.vmCfg.ctxData`,
-`fxtInf.brCfg.brEnv`, `fxtInf.krknCfg.krknEnv`, and `fxtInf.gstCfg.imgSrc.CDI.credInfo.vaultInfo`. Common settings are `ns` (default: `default`), `kCfg`,
-`cliCfg.ocCfg`, `cliCfg.vcCfg`, and `testPars`. Dictionary sections merge; matching lists append. Existing value types must match unless either value is
-`None`. See each fixture guide for options and prerequisites.
+`fxtInf.brCfg.brEnv`, `fxtInf.krknCfg.krknEnv`, `fxtInf.bsodDetCfg.bsodDetEnv`, and `fxtInf.gstCfg.imgSrc.CDI.credInfo.vaultInfo`. Common settings are
+`ns` (default: `default`), `kCfg`, `cliCfg.ocCfg`, `cliCfg.vcCfg`, and `testPars`. Dictionary sections merge; matching lists append. Existing value types
+must match unless either value is `None`. See each fixture guide for options and prerequisites.
 
 ```python
 import pytest
@@ -67,6 +68,7 @@ Configure image and credentials first. See [direct VMs and custom templates](doc
       - [`guide--Krkn.md`](docs/guide--Krkn.md#best-practices)
       - [`guide--BenchmarkRunner.md`](docs/guide--BenchmarkRunner.md#best-practices)
       - [`guide--ODF.md`](docs/guide--ODF.md#best-practices)
+      - [`guide--BSODdet.md`](docs/guide--BSODdet.md#best-practices)
 
 
 ## NamedDict Merge API Reference
@@ -179,7 +181,9 @@ Run the commands below from `src/PyTest/` using the existing test environment.
 
 ### Unit Tests
 
-Each unit test MUST test only its corresponding module. All external calls MUST be mocked, including built-ins such as `open()`.
+Each unit test MUST test only its corresponding module. All external dependencies, including external calls, MUST be mocked to preserve unit isolation. Mock a
+Python built-in only when needed for isolation, e.g. mock `open()` to avoid writing a real file. Use an appropriate PyTest fixture when it maintains isolation,
+e.g. `caplog` to assert real Python logging (`logging` is standard library, not itself a built-in).
 
 Normally leave standard binding or decorator machinery, such as `functools.partial`, real. When the target it wraps or binds is external to the unit being
 tested, whether another function in the same file or an imported one, mock it at the module lookup before the binding is made, then assert the delegation and
@@ -229,7 +233,7 @@ Only remove `--collect-only` on an authorized, disposable CUT after reviewing th
 
 #### Choose a Fixture
 
-Use these Fixtures to provision VMs, communicate with their guests, and inject chaos into a Cluster Under Test (CUT).
+Use these Fixtures to provision VMs, communicate with their guests, inject chaos into a Cluster Under Test (CUT), and detect guest crashes.
 
 | Fixture       | Purpose                                                                                       | Lifetime      |
 |---------------|-----------------------------------------------------------------------------------------------|---------------|
@@ -237,6 +241,7 @@ Use these Fixtures to provision VMs, communicate with their guests, and inject c
 | `fxtVMbyBR`   | Deploy VM workloads at scale through benchmark-runner's separate worker process.              | Per module    |
 | `fxtKrkn`     | Inject chaos into the CUT by running a Krkn Hub scenario.                                     | Per test      |
 | `fxtODF`      | Access back-end storage via ODF.                                                              | Per test      |
+| `fxtBSODdet`  | Detect a suspected Windows BSOD on a VM and collect its evidence (diagnostic only).           | Per test      |
 
 Both VM Fixtures return `vmList` and `vmCreate(...)` for additional batches. Setup waits for provisioning and, by default, VM startup/Ready; it is not a
 fire-and-forget background API. `vm.ssh` connects lazily when first used and supports guest commands, PowerShell, and file transfer. Ready does not prove guest

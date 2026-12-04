@@ -16,5 +16,6 @@ skipped. Provisioning, Ready, and guest login do not establish that a Windows bu
 These are proposals, not supported guarantees. No current example implements vCPU stalls, time skew, resource contention, network faults, or Windows crash
 detection, or maps faults to guaranteed stop codes.
 
-Use the [Krkn guide](guide--Krkn.md) for current chaos configuration and the [VM](guide--VM.md) or [benchmark-runner](guide--BenchmarkRunner.md) guide for
-provisioning and guest requirements.
+Use the [Krkn guide](guide--Krkn.md) for current chaos configuration, the [BSOD Detector guide](guide--BSODdet.md) for watcher-based crash detection and
+evidence collection (no example uses it yet), and the [VM](guide--VM.md) or [benchmark-runner](guide--BenchmarkRunner.md) guide for provisioning and guest
+requirements.
